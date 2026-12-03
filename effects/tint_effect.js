@@ -4,8 +4,12 @@
 
 import Shell from 'gi://Shell';
 import GLib from 'gi://GLib';
-import GObject from 'gi://GObject';
-import Clutter from 'gi://Clutter';
+
+import {
+  ShaderEffectBase,
+  applyShaderSource,
+  registerShaderEffect,
+} from './shader_compat.js';
 
 const getTintShaderSource = (extensionDir) => {
   const SHADER_PATH = GLib.build_filenamev([
@@ -31,9 +35,8 @@ const getTintShaderSource = (extensionDir) => {
 ///
 /// GJS Doc:
 /// https://gjs-docs.gnome.org/clutter10~10_api/clutter.shadereffect
-export const TintEffect = GObject.registerClass(
-  {},
-  class SearchLightTintEffect extends Clutter.ShaderEffect {
+export const TintEffect = registerShaderEffect(
+  class SearchLightTintEffect extends ShaderEffectBase {
     _init(params) {
       this._red = null;
       this._green = null;
@@ -57,7 +60,7 @@ export const TintEffect = GObject.registerClass(
     preload(path) {
       // set shader source
       this._source = getTintShaderSource(path);
-      if (this._source) this.set_shader_source(this._source);
+      if (this._source) applyShaderSource(this, this._source);
 
       this.update_enabled();
     }

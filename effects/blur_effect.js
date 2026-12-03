@@ -2,8 +2,12 @@
 
 import Shell from 'gi://Shell';
 import GLib from 'gi://GLib';
-import GObject from 'gi://GObject';
-import Clutter from 'gi://Clutter';
+
+import {
+  ShaderEffectBase,
+  applyShaderSource,
+  registerShaderEffect,
+} from './shader_compat.js';
 
 const getTintShaderSource = (extensionDir) => {
   const SHADER_PATH = GLib.build_filenamev([
@@ -20,9 +24,8 @@ const getTintShaderSource = (extensionDir) => {
   }
 };
 
-export const BlurEffect = GObject.registerClass(
-  {},
-  class SearchLighBlurEffect extends Clutter.ShaderEffect {
+export const BlurEffect = registerShaderEffect(
+  class SearchLighBlurEffect extends ShaderEffectBase {
     _init(params) {
       this._red = null;
       this._green = null;
@@ -46,7 +49,7 @@ export const BlurEffect = GObject.registerClass(
     preload(path) {
       // set shader source
       this._source = getTintShaderSource(path);
-      if (this._source) this.set_shader_source(this._source);
+      if (this._source) applyShaderSource(this, this._source);
 
       this.update_enabled();
     }
