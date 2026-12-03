@@ -1,5 +1,13 @@
 ## ROADMAP
 
+* GNOME 51 support
+
+## Search Relit
+
+* Fork of icedman/search-light as a new extension UUID (`search-relit@davillydevteam.github.io`)
+* Distinct GSettings schema so it can sit beside the original
+
+
 ## release 38
 
 * fork gnome 48 from 47

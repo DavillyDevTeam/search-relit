@@ -1,12 +1,13 @@
 {
-  "name": "Search Light",
-  "description": "Take the apps search out of overview.",
-  "uuid": "search-light@icedman.github.com",
+  "name": "Search Relit",
+  "description": "Take the apps search out of overview.\n\nThis is a fork of Search Light by icedman, updated for newer GNOME Shell releases.",
+  "uuid": "search-relit@davillydevteam.github.io",
   "shell-version": [
-    "48", "49", "50"
+    "48",
+    "49",
+    "50"
   ],
-  "url": "https://github.com/icedman/search-light",
-  "schema-id": "org.gnome.shell.extensions.search-light",
-  "gettext-domain": "search-light",
-  "version": 101
+  "url": "https://github.com/DavillyDevTeam/search-relit",
+  "settings-schema": "org.gnome.shell.extensions.search-relit",
+  "gettext-domain": "search-relit"
 }

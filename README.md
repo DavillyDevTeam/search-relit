@@ -1,64 +1,64 @@
 <br/>
 <p align="center">
-  <h3 align="center">Search Light</h3>
+  <h3 align="center">Search Relit</h3>
 
   <p align="center">
-    A GNOME Shell 42+ Extension
+    A GNOME Shell extension — fork of Search Light
     <br/>
     <br/>
   </p>
 </p>
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/icedman)
+![License](https://img.shields.io/github/license/DavillyDevTeam/search-relit)
+![Issues](https://img.shields.io/github/issues/DavillyDevTeam/search-relit)
 
-![Contributors](https://img.shields.io/github/contributors/icedman/search-light?color=dark-green) ![Forks](https://img.shields.io/github/forks/icedman/search-light?style=social) ![Stargazers](https://img.shields.io/github/stars/icedman/search-light?style=social) ![Issues](https://img.shields.io/github/issues/icedman/search-light) ![License](https://img.shields.io/github/license/icedman/search-light) 
+Popup search box taken out of Overview, in the style of macOS Spotlight or Alfred.
 
-![First Release](https://raw.githubusercontent.com/icedman/search-light/main/screenshots/Screenshot%20from%202022-11-03%2011-53-28.png)
+This is a fork of [icedman/search-light](https://github.com/icedman/search-light). The original listing is still on [extensions.gnome.org](https://extensions.gnome.org/extension/5489/search-light/). Search Relit is a separate extension (new UUID) so it can ship GNOME 51 support and review fixes without taking over icedman's listing.
 
+Disable Search Light before enabling Search Relit. They both overlay Overview search.
 
-This is a Gnome Shell extension that takes the apps search widget out of Overview. Like the macOS spotlight, or Alfred.
+### Status
 
-### Notice
-
-* Gnome 48 ready for testing
-* Gnome 47 and prior will now be numer gnome-47 branch
-* Gnome 46 port is ready for testing
-* Gnome 45 port is ready for testing
-* Gnome 44 and prior will be under g44 branch
+- GNOME 48–50: identity rebranded from upstream; runtime still the upstream code
+- GNOME 51: planned (St orientation, `affectsInputRegion`, Clutter 18 input-handler crashes)
 
 ### Features
 
-* Popup search box
-* Colors, background, borders customization
-* Blurred background
-* Multi-monitor support
+- Popup search box
+- Colors, background, borders customization
+- Blurred background
+- Multi-monitor support
 
 ## Blurred background
 
-Blurred background feature requires **imagemagick** to be installed in the system which will generate the blurred image.
+Blurred background currently shells out to **ImageMagick** (`convert`) to write a blurred wallpaper under `/tmp`. That is inherited from upstream and is a candidate to replace with `Shell.BlurEffect`.
 
 ### Installation
 
-Manual Installation: 
-- Clone this repo
 ```bash
-$ git clone https://github.com/icedman/search-light
-```
-- Use the `Makefile` to build and install
-```bash 
-$ cd search-light
-$ make
+git clone https://github.com/DavillyDevTeam/search-relit
+cd search-relit
+make
 ```
 
-From Gnome Extensions Repository
+UUID: `search-relit@davillydevteam.github.io`
 
-Visit [repository](https://extensions.gnome.org/extension/5489/search-light/)
+On Wayland, log out and back in (or run a nested `gnome-shell --devkit`) after install, then:
+
+```bash
+gnome-extensions enable search-relit@davillydevteam.github.io
+```
 
 ### Keybinding
 
-Ctrl+Cmd+Space (change at the preference page)
-Cmd - your Windows logo, or the command logo on mac. Linux also calls this the 'Super' key.
+Ctrl+Super+Space by default (change it on the preference page). Super is the Windows / Command key.
+
+### License
+
+GPL-2.0-or-later (source headers) / GPL-3.0 license file as inherited from upstream. Copyright remains with icedman for original code; new work is copyright Davilly.
 
 ### Credits
 
-Blur-My-Shell for background blurring code.
+- [icedman/search-light](https://github.com/icedman/search-light)
+- Blur-My-Shell for background blurring code

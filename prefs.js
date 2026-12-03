@@ -6,7 +6,7 @@ import Gio from 'gi://Gio';
 
 import { ShortcutSettingWidget } from './shortcuts.js';
 
-const GETTEXT_DOMAIN = 'search-light';
+const GETTEXT_DOMAIN = 'search-relit';
 
 import { schemaId, SettingsKeys } from './preferences/keys.js';
 import { MonitorsConfig } from './monitors.js';
@@ -75,11 +75,11 @@ export default class Preferences extends ExtensionPreferences {
     const actions = [
       {
         name: 'open-bug-report',
-        link: 'https://github.com/icedman/search-light/issues',
+        link: 'https://github.com/DavillyDevTeam/search-relit/issues',
       },
       {
         name: 'open-readme',
-        link: 'https://github.com/icedman/search-light',
+        link: 'https://github.com/DavillyDevTeam/search-relit',
       },
       {
         name: 'open-buy-coffee',
@@ -87,7 +87,7 @@ export default class Preferences extends ExtensionPreferences {
       },
       {
         name: 'open-license',
-        link: 'https://github.com/icedman/search-light/blob/master/LICENSE',
+        link: 'https://github.com/DavillyDevTeam/search-relit/blob/main/LICENSE',
       },
     ];
 
