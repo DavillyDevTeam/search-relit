@@ -20,8 +20,8 @@ Disable Search Light before enabling Search Relit. They both overlay Overview se
 
 ### Status
 
-- GNOME 48–50: identity rebranded from upstream; runtime still the upstream code
-- GNOME 51: planned (St orientation, `affectsInputRegion`, Clutter 18 input-handler crashes)
+- GNOME 48–51: identity rebranded from upstream
+- GNOME 51: window-effect shaders use `Cogl.Snippet`; 48–50 keep `set_shader_source`
 
 ### Features
 

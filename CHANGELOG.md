@@ -1,8 +1,8 @@
 ## ROADMAP
 
-* GNOME 51 support
-
 ## Search Relit
+
+* GNOME 51 support (`shell-version`, Cogl.Snippet shader dual-path)
 
 * Fork of icedman/search-light as a new extension UUID (`search-relit@davillydevteam.github.io`)
 * Distinct GSettings schema so it can sit beside the original
